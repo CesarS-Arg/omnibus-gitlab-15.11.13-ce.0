@@ -1,0 +1,2 @@
+#!/bin/sh
+exec svlogd <% unless node['consul']['configuration']['log_json'] %>-tt <% end %><%= @options[:log_directory] %>

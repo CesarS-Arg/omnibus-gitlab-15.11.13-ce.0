@@ -1,0 +1,32 @@
+<%- if @alt_document_root %>
+alt_document_root = "<%= @alt_document_root %>"
+<%- end %>
+<%- if @shutdown_timeout %>
+shutdown_timeout = "<%= @shutdown_timeout %>"
+<%- end %>
+<%- if @trusted_cidrs_for_propagation %>
+trusted_cidrs_for_propagation = <%= @trusted_cidrs_for_propagation.to_json %>
+<%- end %>
+<%- if @trusted_cidrs_for_x_forwarded_for %>
+trusted_cidrs_for_x_forwarded_for = <%= @trusted_cidrs_for_x_forwarded_for.to_json %>
+<%- end %>
+
+<% if @workhorse_keywatcher %>
+[redis]
+<% if @sentinels.empty? %>
+URL = "<%= @redis_url %>"
+Password = "<%= @password %>"
+<% else %>
+Sentinel = <%= @sentinels.map{ |sentinel| "tcp://#{sentinel['host']}:#{sentinel['port']}" }.to_s %>
+SentinelMaster = "<%= @sentinel_master %>"
+Password = "<%= @master_password %>"
+<% end %>
+<% end %>
+
+<%- if @object_store_toml %>
+<%= @object_store_toml %>
+<%- end %>
+
+[image_resizer]
+  max_scaler_procs = <%= @image_scaler_max_procs %>
+  max_filesize = <%= @image_scaler_max_filesize %>
